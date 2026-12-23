@@ -32,8 +32,11 @@ public class NoteController {
 
     @GetMapping("/search")
     public List<Note> getNotes(@RequestParam("q")String q,@RequestHeader("X-User")String user){
-        String sql = "SELECT * FROM note WHERE owner = '" + user + "' AND text LIKE '%" + q + "%'";
-        return entityManager.createNativeQuery(sql, Note.class).getResultList();
+        String sql = "SELECT * FROM note WHERE owner = :owner AND text LIKE :q";
+        return entityManager.createNativeQuery(sql, Note.class)
+        .setParameter("owner", user)
+        .setParameter("q", "%" + q + "%")
+        .getResultList();
     }
     
 }

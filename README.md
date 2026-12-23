@@ -5,11 +5,13 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** just started. The table shows what is finished.
+**Status:** 1 of 4 finished. 
+
+**Click a ✅ to see the code or the write-up.**
 
 | # | Vulnerability | Attack | Fix | Test | Write-up |
 |---|---|:---:|:---:|:---:|:---:|
-| 1 | Broken object level authorization (reading another user's data) | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | Broken object level authorization (reading another user's data) | [✅](https://github.com/educrr06/break-fix-api/commit/6328b36) | [✅](https://github.com/educrr06/break-fix-api/commit/13cb177) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/01-bola.md) |
 | 2 | SQL injection | ⬜ | ⬜ | ⬜ | ⬜ |
 | 3 | Broken JWT validation | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Server-side request forgery (SSRF) | ⬜ | ⬜ | ⬜ | ⬜ |
@@ -26,9 +28,15 @@ cd break-fix-api
 
 The API listens on `http://localhost:8080`. Data is kept in memory and resets on every restart.
 
+Run the tests with:
+
+```bash
+./mvnw test
+```
+
 ## Stack
 
-Java 21, Spring Boot, Spring Data JPA and H2. Tests will use JUnit, and Semgrep will run in GitHub Actions.
+Java 21, Spring Boot, Spring Data JPA and H2. Tests use JUnit and MockMvc, and Semgrep will run in GitHub Actions.
 
 ## Why this project
 

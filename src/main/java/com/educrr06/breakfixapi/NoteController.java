@@ -1,26 +1,39 @@
 package com.educrr06.breakfixapi;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+
+import jakarta.persistence.EntityManager;
 
 @RestController
 @RequestMapping("/api/notes")
 public class NoteController {
     private final NoteRepository noteRepository;
+    private final EntityManager entityManager;
 
-    public NoteController(NoteRepository noteRepository) {
+    public NoteController(NoteRepository noteRepository, EntityManager entityManager) {
         this.noteRepository = noteRepository;
+        this.entityManager = entityManager;
     }
 
     @GetMapping("/{id}")
     public Note getNote(@PathVariable Long id,@RequestHeader("X-User")String user){
         return noteRepository.findByIdAndOwner(id,user)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    @GetMapping("/search")
+    public List<Note> getNotes(@RequestParam("q")String q,@RequestHeader("X-User")String user){
+        String sql = "SELECT * FROM note WHERE owner = '" + user + "' AND text LIKE '%" + q + "%'";
+        return entityManager.createNativeQuery(sql, Note.class).getResultList();
     }
     
 }

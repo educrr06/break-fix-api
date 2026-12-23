@@ -14,9 +14,21 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 3 | Broken JWT validation | ⬜ | ⬜ | ⬜ | ⬜ |
 | 4 | Server-side request forgery (SSRF) | ⬜ | ⬜ | ⬜ | ⬜ |
 
-## Planned stack
+## Run it
 
-Python, FastAPI, SQLite and pytest, with Semgrep running in GitHub Actions.
+You need JDK 21. Maven is included through the wrapper.
+
+```bash
+git clone https://github.com/educrr06/break-fix-api.git
+cd break-fix-api
+./mvnw spring-boot:run
+```
+
+The API listens on `http://localhost:8080`. Data is kept in memory and resets on every restart.
+
+## Stack
+
+Java 21, Spring Boot, Spring Data JPA and H2. Tests will use JUnit, and Semgrep will run in GitHub Actions.
 
 ## Why this project
 

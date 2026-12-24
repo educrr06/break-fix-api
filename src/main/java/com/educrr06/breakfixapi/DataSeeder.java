@@ -29,5 +29,8 @@ public class DataSeeder implements CommandLineRunner{
         noteRepository.save(new Note("FLAG{b0la_r34d_b0bs_n0t3}","bob"));
         noteRepository.save(new Note("FLAG{sql1_0r_1_3qu4ls_1}","bob"));
         noteRepository.save(new Note("FLAG{jwt_d3c0d3_1s_n0t_v3r1fy}","bob"));
+        noteRepository.save(new Note("FLAG{jwt_d3c0d3_1s_n0t_v3r1fy}","bob"));
+
+
     }
 }

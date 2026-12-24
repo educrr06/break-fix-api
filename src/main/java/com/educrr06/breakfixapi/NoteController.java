@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.persistence.EntityManager;
@@ -27,20 +28,26 @@ public class NoteController {
     }
 
     @GetMapping("/{id}")
-    public Note getNote(@PathVariable Long id,@RequestHeader("Authorization")String authorization){
+    public Note getNote(@PathVariable Long id, @RequestHeader("Authorization")String authorization){
         String user = jwtService.readToken(authorization.substring(7)); 
         return noteRepository.findByIdAndOwner(id,user)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @GetMapping("/search")
-    public List<Note> getNotes(@RequestParam("q")String q,@RequestHeader("Authorization")String authorization){
+    public List<Note> getNotes(@RequestParam("q")String q, @RequestHeader("Authorization")String authorization){
         String user = jwtService.readToken(authorization.substring(7)); 
         String sql = "SELECT * FROM note WHERE owner = :owner AND text LIKE :q";
         return entityManager.createNativeQuery(sql, Note.class)
         .setParameter("owner", user)
         .setParameter("q", "%" + q + "%")
         .getResultList();
+    }
+
+    @GetMapping("/preview")
+    public String previewUrl(@RequestParam("url")String url, @RequestHeader("Authorization")String authorization){
+        jwtService.readToken(authorization.substring(7));
+        return RestClient.create().get().uri(url).retrieve().body(String.class);
     }
     
 }

@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 2 of 4 finished. 
+**Status:** 3 of 4 finished.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -13,7 +13,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 |---|---|:---:|:---:|:---:|:---:|
 | 1 | Broken object level authorization (reading another user's data) | [✅](https://github.com/educrr06/break-fix-api/commit/6328b36) | [✅](https://github.com/educrr06/break-fix-api/commit/13cb177) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/01-bola.md) |
 | 2 | SQL injection | [✅](https://github.com/educrr06/break-fix-api/commit/53f6a78) | [✅](https://github.com/educrr06/break-fix-api/commit/9b4f78d) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/02-sql-injection.md) |
-| 3 | Broken JWT validation | ⬜ | ⬜ | ⬜ | ⬜ |
+| 3 | Broken JWT validation | [✅](https://github.com/educrr06/break-fix-api/commit/b49ea25) | [✅](https://github.com/educrr06/break-fix-api/commit/0ca6393) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/03-jwt.md) |
 | 4 | Server-side request forgery (SSRF) | ⬜ | ⬜ | ⬜ | ⬜ |
 
 ## Run it
@@ -47,6 +47,7 @@ git switch vuln/02-sql-injection
 |---|---|
 | `vuln/01-bola` | Broken object level authorization |
 | `vuln/02-sql-injection` | SQL injection |
+| `vuln/03-jwt` | Broken JWT validation |
 
 The attack request is in each [write-up](writeups).
 

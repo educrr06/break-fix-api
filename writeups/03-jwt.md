@@ -1,6 +1,6 @@
 # Broken JWT Validation
 
-**Category:** [A01:2025 Broken Access Control](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/) (OWASP Top 10), CWE-347 (Improper Verification of Cryptographic Signature).
+**Category:** API2:2023 Broken Authentication (OWASP API Security Top 10), CWE-347.
 
 **Impact:** Any logged-in user can read every other user's private notes by editing their own token.
 

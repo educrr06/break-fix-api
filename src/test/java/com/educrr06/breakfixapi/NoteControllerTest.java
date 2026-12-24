@@ -9,6 +9,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.util.Base64;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 class NoteControllerTest {
@@ -16,17 +18,31 @@ class NoteControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    @Autowired
+    private JwtService jwtService;
+
+    private String bearer(String name) {
+        return "Bearer " + jwtService.createToken(name);
+    }
+
+    // a forged token: alice's token with the subject rewritten to bob, same signature
+    private String forgedBob() {
+        String[] parts = jwtService.createToken("alice").split("\\.");
+        String payload = Base64.getUrlEncoder().withoutPadding()
+                .encodeToString("{\"sub\":\"bob\"}".getBytes());
+        return "Bearer " + parts[0] + "." + payload + "." + parts[2];
+    }
 
     // BOLA: users must only be able to read their own notes    
     @Test
     void aliceCannotReadBobsNote() throws Exception {
-        mockMvc.perform(get("/api/notes/2").header("X-User", "alice"))
+        mockMvc.perform(get("/api/notes/2").header("Authorization", bearer("alice")))
                 .andExpect(status().isNotFound());
     }
 
     @Test
     void bobCanReadHisOwnNote() throws Exception {
-        mockMvc.perform(get("/api/notes/2").header("X-User", "bob"))
+        mockMvc.perform(get("/api/notes/2").header("Authorization", bearer("bob")))
                 .andExpect(status().isOk());
     }
 
@@ -35,7 +51,7 @@ class NoteControllerTest {
     void searchIsNotVulnerableToSqlInjection() throws Exception {
         mockMvc.perform(get("/api/notes/search")
                         .param("q", "' OR 1=1 -- ")
-                        .header("X-User", "alice"))
+                        .header("Authorization", bearer("alice")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[?(@.owner != 'alice')]").isEmpty());
     }
@@ -44,8 +60,15 @@ class NoteControllerTest {
     void aliceCanSearchHerOwnNotes() throws Exception {
         mockMvc.perform(get("/api/notes/search")
                         .param("q", "milk")
-                        .header("X-User", "alice"))
+                        .header("Authorization", bearer("alice")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
+    }
+
+    // JWT: a token with a forged subject must be rejected
+    @Test
+    void forgedTokenIsRejected() throws Exception {
+        mockMvc.perform(get("/api/notes/4").header("Authorization", forgedBob()))
+                .andExpect(status().isUnauthorized());
     }
 }

@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.Setter;
 
 
 @Entity
@@ -21,7 +22,7 @@ public class User{
     @Column(unique = true, nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column(nullable = false)@Setter
     private String passwordHash;
 
     private boolean admin;
@@ -33,5 +34,10 @@ public class User{
         this.name = name;
         this.passwordHash = passwordHash;
         this.admin = admin;
+    }
+
+    public User(String name, String passwordHash) {
+        this.name = name;
+        this.passwordHash = passwordHash;
     }
 }

@@ -11,9 +11,9 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 
 | # | Vulnerability | Attack | Fix | Test | Write-up |
 |---|---|:---:|:---:|:---:|:---:|
-| 1 | Broken object level authorization (reading another user's data) | [✅](https://github.com/educrr06/break-fix-api/commit/6328b36) | [✅](https://github.com/educrr06/break-fix-api/commit/13cb177) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/01-bola.md) |
-| 2 | SQL injection | [✅](https://github.com/educrr06/break-fix-api/commit/53f6a78) | [✅](https://github.com/educrr06/break-fix-api/commit/9b4f78d) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/02-sql-injection.md) |
-| 3 | Broken JWT validation | [✅](https://github.com/educrr06/break-fix-api/commit/b49ea25) | [✅](https://github.com/educrr06/break-fix-api/commit/0ca6393) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/03-jwt.md) |
+| 1 | Broken object level authorization (reading another user's data) | [✅](https://github.com/educrr06/break-fix-api/commit/9431d09) | [✅](https://github.com/educrr06/break-fix-api/commit/700b72d) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/01-bola.md) |
+| 2 | SQL injection | [✅](https://github.com/educrr06/break-fix-api/commit/6b945a7) | [✅](https://github.com/educrr06/break-fix-api/commit/ffb7ae5) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/02-sql-injection.md) |
+| 3 | Broken JWT validation | [✅](https://github.com/educrr06/break-fix-api/commit/6f6d1c0) | [✅](https://github.com/educrr06/break-fix-api/commit/37ad944) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/03-jwt.md) |
 | 4 | Server-side request forgery (SSRF) | ⬜ | ⬜ | ⬜ | ⬜ |
 
 ## Run it

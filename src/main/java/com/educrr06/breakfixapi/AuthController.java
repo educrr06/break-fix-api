@@ -12,18 +12,23 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api")
 public class AuthController {
     private final UserRepository userRepository;
+    private final JwtService jwtService;
 
-    public AuthController(UserRepository userRepository) {
+
+    public AuthController(UserRepository userRepository, JwtService jwtService) {
         this.userRepository = userRepository;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/login")
     public String loginUser(@RequestBody LoginRequest request){
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+
         User user = userRepository.findByName(request.name())
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+
         if (encoder.matches(request.password(), user.getPasswordHash())) {
-            return "ok";
+            return jwtService.createToken(request.name());
         }
         throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
     }

@@ -18,20 +18,24 @@ import jakarta.persistence.EntityManager;
 public class NoteController {
     private final NoteRepository noteRepository;
     private final EntityManager entityManager;
+    private final JwtService jwtService;
 
-    public NoteController(NoteRepository noteRepository, EntityManager entityManager) {
+    public NoteController(NoteRepository noteRepository, EntityManager entityManager, JwtService jwtservice) {
         this.noteRepository = noteRepository;
         this.entityManager = entityManager;
+        this.jwtService = jwtservice;
     }
 
     @GetMapping("/{id}")
-    public Note getNote(@PathVariable Long id,@RequestHeader("X-User")String user){
+    public Note getNote(@PathVariable Long id,@RequestHeader("Authorization")String authorization){
+        String user = jwtService.readToken(authorization.substring(7)); 
         return noteRepository.findByIdAndOwner(id,user)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @GetMapping("/search")
-    public List<Note> getNotes(@RequestParam("q")String q,@RequestHeader("X-User")String user){
+    public List<Note> getNotes(@RequestParam("q")String q,@RequestHeader("Authorization")String authorization){
+        String user = jwtService.readToken(authorization.substring(7)); 
         String sql = "SELECT * FROM note WHERE owner = :owner AND text LIKE :q";
         return entityManager.createNativeQuery(sql, Note.class)
         .setParameter("owner", user)

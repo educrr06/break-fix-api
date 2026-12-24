@@ -71,4 +71,14 @@ class NoteControllerTest {
         mockMvc.perform(get("/api/notes/4").header("Authorization", forgedBob()))
                 .andExpect(status().isUnauthorized());
     }
+
+    // SSRF: the server must only fetch URLs from allowed hosts
+    @Test
+    void previewIsNotVulnerableToSsrf() throws Exception {
+        mockMvc.perform(get("/api/notes/preview")
+                        .param("url", "http://localhost:8080/api/internal/notes")
+                        .header("Authorization", bearer("alice")))
+                .andExpect(status().isBadRequest());
+    }
+
 }

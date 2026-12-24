@@ -1,7 +1,9 @@
 package com.educrr06.breakfixapi;
 
+import java.net.URI;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,11 +22,14 @@ public class NoteController {
     private final NoteRepository noteRepository;
     private final EntityManager entityManager;
     private final JwtService jwtService;
+    private final List<String> allowedList;
 
-    public NoteController(NoteRepository noteRepository, EntityManager entityManager, JwtService jwtservice) {
+    public NoteController(NoteRepository noteRepository, EntityManager entityManager
+                            , JwtService jwtservice, @Value("${preview.allowed-hosts}") List<String> allowedList) {
         this.noteRepository = noteRepository;
         this.entityManager = entityManager;
         this.jwtService = jwtservice;
+        this.allowedList = allowedList;
     }
 
     @GetMapping("/{id}")
@@ -47,6 +52,9 @@ public class NoteController {
     @GetMapping("/preview")
     public String previewUrl(@RequestParam("url")String url, @RequestHeader("Authorization")String authorization){
         jwtService.readToken(authorization.substring(7));
+        if(!allowedList.contains(URI.create(url).getHost())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         return RestClient.create().get().uri(url).retrieve().body(String.class);
     }
     

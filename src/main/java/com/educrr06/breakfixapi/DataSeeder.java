@@ -22,15 +22,15 @@ public class DataSeeder implements CommandLineRunner{
         String bobsHash = encoder.encode(UUID.randomUUID().toString());
         String alicesHash = encoder.encode("letmein");
         //Users
-        userRepository.save(new User("alice",alicesHash));
-        userRepository.save(new User("bob",bobsHash));
+        userRepository.save(new User("alice",alicesHash,false));
+        userRepository.save(new User("bob",bobsHash,false));
         // Notes
         noteRepository.save(new Note("Buy milk","alice"));
         noteRepository.save(new Note("FLAG{b0la_r34d_b0bs_n0t3}","bob"));
         noteRepository.save(new Note("FLAG{sql1_0r_1_3qu4ls_1}","bob"));
         noteRepository.save(new Note("FLAG{jwt_d3c0d3_1s_n0t_v3r1fy}","bob"));
         noteRepository.save(new Note("FLAG{ssrf_th3_s3rv3r_4sks_f0r_m3}","bob"));
-
+        
 
     }
 }

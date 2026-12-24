@@ -24,11 +24,14 @@ public class User{
     @Column(nullable = false)
     private String passwordHash;
 
+    private boolean admin;
+
     public User() {
     }
 
-    public User(String name, String passwordHash) {
+    public User(String name, String passwordHash, boolean admin) {
         this.name = name;
         this.passwordHash = passwordHash;
+        this.admin = admin;
     }
 }

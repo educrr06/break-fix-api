@@ -34,6 +34,22 @@ Run the tests with:
 ./mvnw test
 ```
 
+## Try the attacks
+
+`main` has all the fixes. To try an attack, switch to the vulnerable version:
+
+```bash
+git switch vuln/02-sql-injection
+./mvnw spring-boot:run
+```
+
+| Branch | Vulnerability |
+|---|---|
+| `vuln/01-bola` | Broken object level authorization |
+| `vuln/02-sql-injection` | SQL injection |
+
+The attack request is in each [write-up](writeups).
+
 ## Stack
 
 Java 21, Spring Boot, Spring Data JPA and H2. Tests use JUnit and MockMvc, and Semgrep will run in GitHub Actions.

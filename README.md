@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 4 of 4 finished.
+**Status:** 5 of 5 finished.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -15,6 +15,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 2 | SQL injection | [✅](https://github.com/educrr06/break-fix-api/commit/6b945a7) | [✅](https://github.com/educrr06/break-fix-api/commit/ffb7ae5) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/02-sql-injection.md) |
 | 3 | Broken JWT validation | [✅](https://github.com/educrr06/break-fix-api/commit/6f6d1c0) | [✅](https://github.com/educrr06/break-fix-api/commit/37ad944) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/03-jwt.md) |
 | 4 | Server-side request forgery (SSRF) | [✅](https://github.com/educrr06/break-fix-api/commit/111d14c) | [✅](https://github.com/educrr06/break-fix-api/commit/68a63ae) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/04-ssrf.md) |
+| 5 | Mass assignment | [✅](https://github.com/educrr06/break-fix-api/commit/62ec930) | [✅](https://github.com/educrr06/break-fix-api/commit/1ea1633) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/05-mass-assignment.md) |
 
 ## Run it
 
@@ -49,6 +50,7 @@ git switch vuln/02-sql-injection
 | `vuln/02-sql-injection` | SQL injection |
 | `vuln/03-jwt` | Broken JWT validation |
 | `vuln/04-ssrf` | Server-side request forgery (SSRF) |
+| `vuln/05-mass-assignment` | Mass assignment |
 
 The attack request is in each [write-up](writeups).
 

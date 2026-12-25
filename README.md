@@ -16,7 +16,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 3 | Broken JWT validation | [✅](https://github.com/educrr06/break-fix-api/commit/6f6d1c0) | [✅](https://github.com/educrr06/break-fix-api/commit/37ad944) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/03-jwt.md) |
 | 4 | Server-side request forgery (SSRF) | [✅](https://github.com/educrr06/break-fix-api/commit/111d14c) | [✅](https://github.com/educrr06/break-fix-api/commit/68a63ae) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/04-ssrf.md) |
 | 5 | Mass assignment | [✅](https://github.com/educrr06/break-fix-api/commit/62ec930) | [✅](https://github.com/educrr06/break-fix-api/commit/1ea1633) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/05-mass-assignment.md) |
-| 6 | Missing rate limiting on login (brute force) | [✅](https://github.com/educrr06/break-fix-api/tree/vuln/06-rate-limiting) | [✅](https://github.com/educrr06/break-fix-api/commit/COMMIT_DEL_ARREGLO) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/06-rate-limiting.md) |
+| 6 | Missing rate limiting on login (brute force) | [✅](https://github.com/educrr06/break-fix-api/tree/vuln/06-rate-limiting) | [✅](https://github.com/educrr06/break-fix-api/commit/2c74987) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/06-rate-limiting.md) |
 
 ## Run it
 

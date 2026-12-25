@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 5 of 5 finished.
+**Status:** 6 of 6 finished.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -16,6 +16,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 3 | Broken JWT validation | [✅](https://github.com/educrr06/break-fix-api/commit/6f6d1c0) | [✅](https://github.com/educrr06/break-fix-api/commit/37ad944) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/03-jwt.md) |
 | 4 | Server-side request forgery (SSRF) | [✅](https://github.com/educrr06/break-fix-api/commit/111d14c) | [✅](https://github.com/educrr06/break-fix-api/commit/68a63ae) | [✅](src/test/java/com/educrr06/breakfixapi/NoteControllerTest.java) | [✅](writeups/04-ssrf.md) |
 | 5 | Mass assignment | [✅](https://github.com/educrr06/break-fix-api/commit/62ec930) | [✅](https://github.com/educrr06/break-fix-api/commit/1ea1633) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/05-mass-assignment.md) |
+| 6 | Missing rate limiting on login (brute force) | [✅](https://github.com/educrr06/break-fix-api/tree/vuln/06-rate-limiting) | [✅](https://github.com/educrr06/break-fix-api/commit/COMMIT_DEL_ARREGLO) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/06-rate-limiting.md) |
 
 ## Run it
 
@@ -51,6 +52,7 @@ git switch vuln/02-sql-injection
 | `vuln/03-jwt` | Broken JWT validation |
 | `vuln/04-ssrf` | Server-side request forgery (SSRF) |
 | `vuln/05-mass-assignment` | Mass assignment |
+| `vuln/06-rate-limiting` | Missing rate limiting (brute force) |
 
 The attack request is in each [write-up](writeups).
 

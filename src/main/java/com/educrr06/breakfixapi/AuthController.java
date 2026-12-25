@@ -9,28 +9,37 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @RestController
 @RequestMapping("/api")
 public class AuthController {
     private final UserRepository userRepository;
     private final JwtService jwtService;
+    private final LoginAttemptService loginAttemptService;
 
 
-    public AuthController(UserRepository userRepository, JwtService jwtService) {
+    public AuthController(UserRepository userRepository, JwtService jwtService, LoginAttemptService loginAttemptService) {
         this.userRepository = userRepository;
         this.jwtService = jwtService;
+        this.loginAttemptService = loginAttemptService;
     }
 
     @PostMapping("/login")
-    public String loginUser(@RequestBody LoginRequest request){
+    public String loginUser(@RequestBody LoginRequest loginRequest,HttpServletRequest request){
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-        User user = userRepository.findByName(request.name())
+        User user = userRepository.findByName(loginRequest.name())
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-
-        if (encoder.matches(request.password(), user.getPasswordHash())) {
-            return jwtService.createToken(request.name());
+        
+        if(loginAttemptService.isBlocked(user.getName(), request.getRemoteAddr())){
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS);
         }
+        if (encoder.matches(loginRequest.password(), user.getPasswordHash())) {
+            loginAttemptService.resetAttempts(user.getName(),request.getRemoteAddr());
+            return jwtService.createToken(loginRequest.name());
+        }
+        loginAttemptService.recordLoginAttempt(user.getName(),request.getRemoteAddr());
         throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
     }
 

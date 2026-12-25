@@ -1,7 +1,5 @@
 package com.educrr06.breakfixapi;
 
-import java.util.UUID;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -37,10 +35,13 @@ public class AuthController {
     }
 
     @PostMapping("/register")@ResponseStatus(HttpStatus.CREATED)
-    public void registerUser(@RequestBody User user){
+    public void registerUser(@RequestBody RegisterRequest registerRequest){
+        if(userRepository.findByName(registerRequest.name()).isPresent()){
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        }
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-        String passwordHash = encoder.encode(user.getPasswordHash());
-        user.setPasswordHash(passwordHash);
+        String passwordHash = encoder.encode(registerRequest.password());
+        User user = new User(registerRequest.name(), passwordHash);
         userRepository.save(user);
     }
     

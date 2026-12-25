@@ -23,7 +23,7 @@ class AuthControllerTest {
     private String bearer(String name) {
         return "Bearer " + jwtService.createToken(name);
     }
-
+    // Mass assignment: a new user must not be able to make themselves an admin
     @Test
     void cannotRegisterAsAdmin() throws Exception {
         mockMvc.perform(post("/api/register")
@@ -37,7 +37,7 @@ class AuthControllerTest {
                 .header("Authorization", bearer("charles")))
                 .andExpect(status().isNotFound());
     }
-
+    // Mass assignment: registration must not overwrite an existing user
     @Test
     void cannotOverwriteExistingUser() throws Exception {
         mockMvc.perform(post("/api/register")
@@ -53,6 +53,24 @@ class AuthControllerTest {
                 """)
                 .contentType(MediaType.APPLICATION_JSON))                
                 .andExpect(status().isUnauthorized());
+    }
+    // Rate limiting: too many failed logins must be blocked to stop brute force
+    @Test
+    void loginIsRateLimitedAfterTooManyFailures() throws Exception {
+        for (int i = 0; i < 5; i++) {
+            mockMvc.perform(post("/api/login")
+                .content("""
+                {"name":"alice","password":"wrong"}
+                """)
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isUnauthorized());
+        }
+        mockMvc.perform(post("/api/login")
+                .content("""
+                {"name":"alice","password":"wrong"}
+                """)
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isTooManyRequests());
     }
 
 }

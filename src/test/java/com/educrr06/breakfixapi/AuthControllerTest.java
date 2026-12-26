@@ -40,6 +40,9 @@ class AuthControllerTest {
     // Mass assignment: registration must not overwrite an existing user
     @Test
     void cannotOverwriteExistingUser() throws Exception {
+        // The vulnerable version read passwordHash and the fixed one reads password.
+        // Sending both makes this test fail on the old code because the attack works,
+        // not because of a null password.
         mockMvc.perform(post("/api/register")
                 .content("""
                 {"id":2,"name":"bob","password":"1234C","passwordHash":"1234C"}

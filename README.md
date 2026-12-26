@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 7 of 7 finished.
+**Status:** 8 of 8 finished.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -18,6 +18,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 5 | Mass assignment | [✅](https://github.com/educrr06/break-fix-api/commit/62ec930) | [✅](https://github.com/educrr06/break-fix-api/commit/1ea1633) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/05-mass-assignment.md) |
 | 6 | Missing rate limiting on login (brute force) | [✅](https://github.com/educrr06/break-fix-api/tree/vuln/06-rate-limiting) | [✅](https://github.com/educrr06/break-fix-api/commit/2c74987) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/06-rate-limiting.md) |
 | 7 | Broken function level authorization (normal user calls admin functions) | [✅](https://github.com/educrr06/break-fix-api/commit/11c0a59) | [✅](https://github.com/educrr06/break-fix-api/commit/ad34319) | [✅](src/test/java/com/educrr06/breakfixapi/AdminControllerTest.java) | [✅](writeups/07-function-level-authorization.md) |
+| 8 | Security misconfiguration (exposed Spring Boot Actuator) | [✅](https://github.com/educrr06/break-fix-api/commit/8372817) | [✅](https://github.com/educrr06/break-fix-api/commit/9fa6a3c) | [✅](src/test/java/com/educrr06/breakfixapi/ActuatorSecurityTest.java) | [✅](writeups/08-actuator-misconfiguration.md) |
 
 ## Run it
 
@@ -55,6 +56,7 @@ git switch vuln/02-sql-injection
 | `vuln/05-mass-assignment` | Mass assignment |
 | `vuln/06-rate-limiting` | Missing rate limiting (brute force) |
 | `vuln/07-function-level-authorization` | Broken function level authorization |
+| `vuln/08-actuator-misconfiguration` | Security misconfiguration (exposed Actuator) |
 
 The attack request is in each [write-up](writeups).
 

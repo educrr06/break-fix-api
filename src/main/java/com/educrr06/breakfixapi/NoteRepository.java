@@ -9,4 +9,5 @@ public interface NoteRepository extends CrudRepository<Note, Long>{
     
     public Optional<Note> findByIdAndOwner(Long id, String owner);
     
+    public void deleteByOwner(String owner);
 }

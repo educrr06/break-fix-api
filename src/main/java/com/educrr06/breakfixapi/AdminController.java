@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @RestController
 @RequestMapping("/api/admin")
 public class AdminController {
@@ -29,10 +31,11 @@ public class AdminController {
         return noteRepository.findAll();
     }
 
-    @DeleteMapping("/users/{id}")@ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/users/{id}")@ResponseStatus(HttpStatus.NO_CONTENT)@Transactional
     public void deleteUser(@PathVariable Long id, @RequestHeader("Authorization")String authorization){
         adminService.requireAdmin(authorization);
         User userDelete = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         userRepository.delete(userDelete);
+        noteRepository.deleteByOwner(userDelete.getName());
     }
 }

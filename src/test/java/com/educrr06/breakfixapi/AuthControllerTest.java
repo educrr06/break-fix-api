@@ -9,6 +9,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import org.springframework.test.web.servlet.ResultActions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -19,6 +22,9 @@ class AuthControllerTest {
 
     @Autowired
     private JwtService jwtService;
+
+    @Autowired
+    private UserRepository userRepository;
 
     private String bearer(String name) {
         return "Bearer " + jwtService.createToken(name);
@@ -74,6 +80,33 @@ class AuthControllerTest {
                 """)
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isTooManyRequests());
+    }
+
+        
+    // Business flow abuse: a user must only be rewarded for a limited number of invites
+    @Test
+    void inviterIsOnlyRewardedForThreeFriends() throws Exception {
+        userRepository.save(new User("inviter", "pass"));
+        String inviterCode = userRepository.findByName("inviter").get().getFriendCode();
+
+        for (int i = 1; i <= 3; i++) {
+            registerFriend("friend" + i, inviterCode)
+                    .andExpect(status().isCreated());
+        }
+        registerFriend("friend4", inviterCode)
+                .andExpect(status().isBadRequest());
+
+        // Read the user again: the first object does not see the new credits
+        assertEquals(30, userRepository.findByName("inviter").get().getCredits());
+        assertTrue(userRepository.findByName("friend4").isEmpty());
+    }
+
+    private ResultActions registerFriend(String name, String inviterCode) throws Exception {
+        return mockMvc.perform(post("/api/register")
+                .content("""
+                {"name":"%s","password":"pass","inviterCode":"%s"}
+                """.formatted(name, inviterCode))
+                .contentType(MediaType.APPLICATION_JSON));
     }
 
 }

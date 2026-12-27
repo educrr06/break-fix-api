@@ -1,7 +1,9 @@
 package com.educrr06.breakfixapi;
 
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -43,15 +45,24 @@ public class AuthController {
         throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
     }
 
+    @Transactional
     @PostMapping("/register")@ResponseStatus(HttpStatus.CREATED)
     public void registerUser(@RequestBody RegisterRequest registerRequest){
+        User friendCodeUser = null;
         if(userRepository.findByName(registerRequest.name()).isPresent()){
             throw new ResponseStatusException(HttpStatus.CONFLICT);
+        }
+        if(registerRequest.inviterCode() != null){
+            friendCodeUser = userRepository.findByFriendCode(registerRequest.inviterCode()).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid inviter code"));
         }
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
         String passwordHash = encoder.encode(registerRequest.password());
         User user = new User(registerRequest.name(), passwordHash);
         userRepository.save(user);
+
+        if(friendCodeUser != null){
+            friendCodeUser.addCredits();
+        }
     }
     
 }

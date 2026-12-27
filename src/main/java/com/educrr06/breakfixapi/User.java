@@ -1,5 +1,7 @@
 package com.educrr06.breakfixapi;
 
+import java.util.UUID;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +27,11 @@ public class User{
     @Column(nullable = false)@Setter
     private String passwordHash;
 
+    @Column(unique = true, nullable = false)
+    private String friendCode;
+
+    private int credits;
+
     private boolean admin;
 
     public User() {
@@ -34,10 +41,17 @@ public class User{
         this.name = name;
         this.passwordHash = passwordHash;
         this.admin = admin;
+        this.friendCode = UUID.randomUUID().toString();
     }
 
     public User(String name, String passwordHash) {
         this.name = name;
         this.passwordHash = passwordHash;
+        this.friendCode = UUID.randomUUID().toString();
+    }
+
+    public void addCredits() {
+        int amount = 10;
+        this.credits += amount;
     }
 }

@@ -9,5 +9,7 @@ import org.springframework.stereotype.Repository;
 public interface UserRepository extends CrudRepository<User, Long>{
     
     public Optional<User> findByName(String name);
+
+    public Optional<User> findByFriendCode(String friendCode);
     
 }

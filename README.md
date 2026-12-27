@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 8 of 8 finished.
+**Status:** 9 of 9 finished.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -19,6 +19,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 6 | Missing rate limiting on login (brute force) | [✅](https://github.com/educrr06/break-fix-api/tree/vuln/06-rate-limiting) | [✅](https://github.com/educrr06/break-fix-api/commit/2c74987) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/06-rate-limiting.md) |
 | 7 | Broken function level authorization (normal user calls admin functions) | [✅](https://github.com/educrr06/break-fix-api/commit/11c0a59) | [✅](https://github.com/educrr06/break-fix-api/commit/ad34319) | [✅](src/test/java/com/educrr06/breakfixapi/AdminControllerTest.java) | [✅](writeups/07-function-level-authorization.md) |
 | 8 | Security misconfiguration (exposed Spring Boot Actuator) | [✅](https://github.com/educrr06/break-fix-api/commit/8372817) | [✅](https://github.com/educrr06/break-fix-api/commit/9fa6a3c) | [✅](src/test/java/com/educrr06/breakfixapi/ActuatorSecurityTest.java) | [✅](writeups/08-actuator-misconfiguration.md) |
+| 9 | Improper inventory management (forgotten old API version) | [✅](https://github.com/educrr06/break-fix-api/commit/8b23695) | [✅](https://github.com/educrr06/break-fix-api/commit/8c47326) | [✅](src/test/java/com/educrr06/breakfixapi/InventoryTest.java) | [✅](writeups/09-improper-inventory-management.md) |
 
 ## Run it
 
@@ -57,6 +58,7 @@ git switch vuln/02-sql-injection
 | `vuln/06-rate-limiting` | Missing rate limiting (brute force) |
 | `vuln/07-function-level-authorization` | Broken function level authorization |
 | `vuln/08-actuator-misconfiguration` | Security misconfiguration (exposed Actuator) |
+| `vuln/09-improper-inventory-management` | Improper inventory management (forgotten old API version) |
 
 The attack request is in each [write-up](writeups).
 

@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 9 of 9 finished.
+**Status:** 10 of 10 finished.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -20,6 +20,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 7 | Broken function level authorization (normal user calls admin functions) | [✅](https://github.com/educrr06/break-fix-api/commit/11c0a59) | [✅](https://github.com/educrr06/break-fix-api/commit/ad34319) | [✅](src/test/java/com/educrr06/breakfixapi/AdminControllerTest.java) | [✅](writeups/07-function-level-authorization.md) |
 | 8 | Security misconfiguration (exposed Spring Boot Actuator) | [✅](https://github.com/educrr06/break-fix-api/commit/8372817) | [✅](https://github.com/educrr06/break-fix-api/commit/9fa6a3c) | [✅](src/test/java/com/educrr06/breakfixapi/ActuatorSecurityTest.java) | [✅](writeups/08-actuator-misconfiguration.md) |
 | 9 | Improper inventory management (forgotten old API version) | [✅](https://github.com/educrr06/break-fix-api/commit/8b23695) | [✅](https://github.com/educrr06/break-fix-api/commit/8c47326) | [✅](src/test/java/com/educrr06/breakfixapi/InventoryTest.java) | [✅](writeups/09-improper-inventory-management.md) |
+| 10 | Unrestricted access to a sensitive business flow (referral abuse with fake accounts) | [✅](https://github.com/educrr06/break-fix-api/commit/373b91e) | [✅](https://github.com/educrr06/break-fix-api/commit/9f02205) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/10-business-flow-abuse.md) |
 
 ## Run it
 
@@ -59,6 +60,7 @@ git switch vuln/02-sql-injection
 | `vuln/07-function-level-authorization` | Broken function level authorization |
 | `vuln/08-actuator-misconfiguration` | Security misconfiguration (exposed Actuator) |
 | `vuln/09-improper-inventory-management` | Improper inventory management (forgotten old API version) |
+| `vuln/10-business-flow-abuse` | Unrestricted access to a sensitive business flow (referral abuse) |
 
 The attack request is in each [write-up](writeups).
 

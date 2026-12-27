@@ -2,6 +2,7 @@ package com.educrr06.breakfixapi;
 
 import java.util.UUID;
 
+import jakarta.persistence.CheckConstraint;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,6 +17,11 @@ import lombok.Setter;
 @Getter 
 @Table(name = "Users")
 public class User{
+
+    private static final int MAX_INVITES = 3;
+
+    private static final int CREDITS_PER_INVITE = 10;
+
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,6 +36,9 @@ public class User{
     @Column(unique = true, nullable = false)
     private String friendCode;
 
+    @Column(check = @CheckConstraint(constraint = "invited_friends <= " + MAX_INVITES))
+    private int invitedFriends;
+    
     private int credits;
 
     private boolean admin;
@@ -50,8 +59,16 @@ public class User{
         this.friendCode = UUID.randomUUID().toString();
     }
 
-    public void addCredits() {
-        int amount = 10;
-        this.credits += amount;
+    public void rewardInvite() {
+        this.invitedFriends += 1;
+        this.credits += CREDITS_PER_INVITE;
+    }
+
+    public boolean canInvite() {
+        return this.invitedFriends < MAX_INVITES;
+    }
+
+    public int getInvitationsLeft() {
+        return MAX_INVITES - this.invitedFriends;
     }
 }

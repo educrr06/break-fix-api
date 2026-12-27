@@ -24,6 +24,6 @@ public class UserController {
     public StatsResponse getMe(@RequestHeader("Authorization")String authorization){
         String userName = jwtService.readToken(authorization.substring(7));
         User user = userRepository.findByName(userName).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        return new StatsResponse(user.getName(), user.getFriendCode(), user.getCredits());
+        return new StatsResponse(user.getName(), user.getFriendCode(), user.getCredits(), user.getInvitationsLeft());
     }
 }

@@ -53,15 +53,19 @@ public class AuthController {
             throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
         if(registerRequest.inviterCode() != null){
-            friendCodeUser = userRepository.findByFriendCode(registerRequest.inviterCode()).orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid inviter code"));
+            friendCodeUser = userRepository.findByFriendCode(registerRequest.inviterCode())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid inviter code"));
+            if(!friendCodeUser.canInvite()){
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Inviter has reached the maximum number of invites");
+            }
         }
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
         String passwordHash = encoder.encode(registerRequest.password());
         User user = new User(registerRequest.name(), passwordHash);
         userRepository.save(user);
 
-        if(friendCodeUser != null){
-            friendCodeUser.addCredits();
+        if(friendCodeUser != null ){
+            friendCodeUser.rewardInvite();
         }
     }
     

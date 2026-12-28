@@ -26,6 +26,7 @@ public class NoteController {
     private final JwtService jwtService;
     private final List<String> allowedList;
     private final String oldNotesUrl;
+    
 
     public NoteController(NoteRepository noteRepository, EntityManager entityManager
                             , JwtService jwtservice, @Value("${preview.allowed-hosts}") List<String> allowedList, @Value("${oldnotes.url}") String oldNotesUrl) {
@@ -65,8 +66,10 @@ public class NoteController {
     @PostMapping("/import")
     @ResponseStatus(HttpStatus.CREATED)
     public void importNotes(@RequestHeader("Authorization")String authorization){
-        jwtService.readToken(authorization.substring(7));
-        Note[] notes = RestClient.create().get().uri(oldNotesUrl).retrieve().body(Note[].class);   
-        noteRepository.saveAll(List.of(notes));    
+        String userName = jwtService.readToken(authorization.substring(7));
+        ImportedNote[] notes = RestClient.create().get().uri(oldNotesUrl).retrieve().body(ImportedNote[].class);
+        for(ImportedNote note : notes){
+            noteRepository.save(new Note(note.text(), userName));
+        }   
     }
 }

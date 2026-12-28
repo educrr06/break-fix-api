@@ -7,9 +7,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
@@ -23,13 +25,15 @@ public class NoteController {
     private final EntityManager entityManager;
     private final JwtService jwtService;
     private final List<String> allowedList;
+    private final String oldNotesUrl;
 
     public NoteController(NoteRepository noteRepository, EntityManager entityManager
-                            , JwtService jwtservice, @Value("${preview.allowed-hosts}") List<String> allowedList) {
+                            , JwtService jwtservice, @Value("${preview.allowed-hosts}") List<String> allowedList, @Value("${oldnotes.url}") String oldNotesUrl) {
         this.noteRepository = noteRepository;
         this.entityManager = entityManager;
         this.jwtService = jwtservice;
         this.allowedList = allowedList;
+        this.oldNotesUrl = oldNotesUrl;
     }
 
     @GetMapping("/{id}")
@@ -57,5 +61,12 @@ public class NoteController {
         }
         return RestClient.create().get().uri(url).retrieve().body(String.class);
     }
-    
+
+    @PostMapping("/import")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void importNotes(@RequestHeader("Authorization")String authorization){
+        jwtService.readToken(authorization.substring(7));
+        Note[] notes = RestClient.create().get().uri(oldNotesUrl).retrieve().body(Note[].class);   
+        noteRepository.saveAll(List.of(notes));    
+    }
 }

@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.persistence.EntityManager;
@@ -63,12 +65,24 @@ public class NoteController {
         return RestClient.create().get().uri(url).retrieve().body(String.class);
     }
 
+    @Transactional
     @PostMapping("/import")
     @ResponseStatus(HttpStatus.CREATED)
     public void importNotes(@RequestHeader("Authorization")String authorization){
         String userName = jwtService.readToken(authorization.substring(7));
-        ImportedNote[] notes = RestClient.create().get().uri(oldNotesUrl).retrieve().body(ImportedNote[].class);
+        ImportedNote[] notes;
+        try {
+            notes = RestClient.create().get().uri(oldNotesUrl).retrieve().body(ImportedNote[].class);
+        } catch (RestClientException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Failed to fetch notes from oldnotes service");
+        }
+        if(notes == null || notes.length == 0){
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No notes found from oldnotes service");
+        }
         for(ImportedNote note : notes){
+            if(note.text() == null || note.text().isBlank() || note.text().length() > 255){
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Invalid note from oldnotes service");
+            }
             noteRepository.save(new Note(note.text(), userName));
         }   
     }

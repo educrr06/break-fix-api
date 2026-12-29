@@ -2,6 +2,7 @@ package com.educrr06.breakfixapi;
 
 import java.net.URI;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -13,42 +14,43 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
 
-import jakarta.persistence.EntityManager;
-
 @Service
 public class NoteService {
 
     private final NoteRepository noteRepository;
-    private final EntityManager entityManager;
     private final RestClient restClient;
     private final List<String> allowedList;
     private final String oldNotesUrl;
+    private final UserService userService;
 
 
-    public NoteService(NoteRepository noteRepository,EntityManager entityManager,@Value("${preview.allowed-hosts}") List<String> allowedList,
-                            @Value("${oldnotes.url}") String oldNotesUrl) {
+    public NoteService(NoteRepository noteRepository,@Value("${preview.allowed-hosts}") List<String> allowedList,
+                            @Value("${oldnotes.url}") String oldNotesUrl,
+                            UserService userService) {
         this.noteRepository = noteRepository;
-        this.entityManager = entityManager;
         this.allowedList = allowedList;
         this.oldNotesUrl = oldNotesUrl;
+        this.userService = userService;
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory();
         factory.setReadTimeout(Duration.ofSeconds(5));
         this.restClient = RestClient.builder().requestFactory(factory).build();
     }
     
-        @Transactional(readOnly = true)
-    public Note getNote(Long id, String userName){
-        return noteRepository.findByIdAndOwner(id,userName)
+    @Transactional(readOnly = true)
+    public NoteResponse getNote(Long id, String userName){
+        Note note = noteRepository.findByIdAndOwnerName(id,userName)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return NoteResponse.from(note);
     }
     
     @Transactional(readOnly = true)
-    public List<Note> getNotes(String userName, String query){
-        String sql = "SELECT * FROM note WHERE owner = :owner AND text LIKE :q";
-        return entityManager.createNativeQuery(sql, Note.class)
-            .setParameter("owner", userName)
-            .setParameter("q", "%" + query + "%")
-            .getResultList();
+    public List<NoteResponse> getNotes(String userName, String query){
+        List<Note> notes = noteRepository.searchNotes(userName, "%" + query + "%");    
+        List<NoteResponse> res = new ArrayList<>();
+        for(Note n:notes){
+            res.add(NoteResponse.from(n));
+        }
+        return res;
     }
 
     public String previewUrl(String url){
@@ -69,21 +71,29 @@ public class NoteService {
         if(notes == null){
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No notes found from oldnotes service");
         }
+        User user = userService.getUserByName(userName);
         for(ImportedNote note : notes){
             if(note == null || note.text() == null || note.text().isBlank() || note.text().length() > 255){
                 throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Invalid note from oldnotes service");
             }
-            noteRepository.save(new Note(note.text(), userName));
+            noteRepository.save(new Note(note.text(), user));
         }   
     }
 
     @Transactional(readOnly = true)
-    public Iterable<Note> getAllNotes(){
-        return noteRepository.findAll();
+    public List<NoteResponse> getAllNotes(){
+        Iterable<Note> notes = noteRepository.findAll();
+        List<NoteResponse> res = new ArrayList<>();
+        for(Note n:notes){
+            res.add(NoteResponse.from(n));
+        }
+        return res;
     }
 
     @Transactional
-    public void deleteNotesByOwner(String userName){
-        noteRepository.deleteByOwner(userName);
+    public void deleteNotesByOwner(User user){
+        noteRepository.deleteByOwner(user);
     }
+
+    
 }

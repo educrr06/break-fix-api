@@ -22,7 +22,7 @@ public class AdminController {
     } 
 
     @GetMapping("/notes")
-    public Iterable<Note> getNotes(@RequestHeader("Authorization")String authorization){
+    public Iterable<NoteResponse> getNotes(@RequestHeader("Authorization")String authorization){
         String userName = jwtService.getUserNameFromAuthorization(authorization);
         return adminService.getNotes(userName);
     }

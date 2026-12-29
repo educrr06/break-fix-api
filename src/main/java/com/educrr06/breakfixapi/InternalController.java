@@ -18,7 +18,7 @@ public class InternalController {
     }
 
     @GetMapping("/notes")
-    public Iterable<Note> getInternalNotes(HttpServletRequest request){
+    public Iterable<NoteResponse> getInternalNotes(HttpServletRequest request){
         if(request.getRemoteAddr().equals(request.getLocalAddr())){
             return noteService.getAllNotes();
         }

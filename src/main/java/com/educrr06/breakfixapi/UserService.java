@@ -45,9 +45,13 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public StatsResponse getMe(String userName){
-        User user = userRepository.findByName(userName).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        User user = getUserByName(userName);
         return new StatsResponse(user.getName(), user.getFriendCode(), user.getCredits(), user.getInvitationsLeft());
     }
 
+    @Transactional(readOnly = true)
+    public User getUserByName(String userName){
+        return userRepository.findByName(userName).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
     
 }

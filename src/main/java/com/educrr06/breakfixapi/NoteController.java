@@ -29,13 +29,13 @@ public class NoteController {
     }
 
     @GetMapping("/{id}")
-    public Note getNote(@PathVariable Long id, @RequestHeader("Authorization")String authorization){
+    public NoteResponse getNote(@PathVariable Long id, @RequestHeader("Authorization")String authorization){
         String username = jwtService.getUserNameFromAuthorization(authorization);
         return noteService.getNote(id, username);
     }
 
     @GetMapping("/search")
-    public List<Note> getNotes(@RequestParam("q")String q, @RequestHeader("Authorization")String authorization){
+    public List<NoteResponse> getNotes(@RequestParam("q")String q, @RequestHeader("Authorization")String authorization){
         String user = jwtService.getUserNameFromAuthorization(authorization);
         return noteService.getNotes(user, q);
     }

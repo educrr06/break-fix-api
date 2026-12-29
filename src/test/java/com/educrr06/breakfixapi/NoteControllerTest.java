@@ -32,7 +32,15 @@ class NoteControllerTest {
                 .encodeToString("{\"sub\":\"bob\"}".getBytes());
         return "Bearer " + parts[0] + "." + payload + "." + parts[2];
     }
-
+    // Excessive data exposure: a note must not expose its owner's data
+    @Test
+    void noteOnlyExposesTheOwnerName() throws Exception {
+        mockMvc.perform(get("/api/notes/1").header("Authorization", bearer("alice")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.owner").value("alice"))
+                .andExpect(jsonPath("$.owner.passwordHash").doesNotExist());
+        
+    }
     // BOLA: users must only be able to read their own notes    
     @Test
     void aliceCannotReadBobsNote() throws Exception {

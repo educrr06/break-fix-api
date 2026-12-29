@@ -23,7 +23,7 @@ public class AdminService {
         }
     }
 
-    public Iterable<Note> getNotes(String userName){
+    public Iterable<NoteResponse> getNotes(String userName){
         requireAdmin(userName);
         return noteService.getAllNotes();
     }
@@ -32,8 +32,8 @@ public class AdminService {
     public void deleteUser(Long id, String userName){
         requireAdmin(userName);
         User userDelete = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        noteService.deleteNotesByOwner(userDelete);
         userRepository.delete(userDelete);
-        noteService.deleteNotesByOwner(userDelete.getName());
     }
 
     

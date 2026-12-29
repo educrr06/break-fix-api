@@ -55,7 +55,8 @@ class AdminControllerTest {
                 """)
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isCreated());
-        Note note = noteRepository.save(new Note("note1", "victim2"));
+        
+        Note note = noteRepository.save(new Note("note1",userRepository.findByName("victim2").get()));
         mockMvc.perform(delete("/api/admin/users/" + userRepository.findByName("victim2").get().getId())
                 .header("Authorization", bearer("admin")))
                 .andExpect(status().isNoContent());

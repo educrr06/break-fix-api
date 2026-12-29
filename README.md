@@ -5,7 +5,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 > [!WARNING]
 > This code is insecure by design. Run it only on your own machine and never expose it to the internet.
 
-**Status:** 10 of 10 finished.
+**Status:** 11 of 11 finished. Together they cover the whole [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/), plus SQL injection.
 
 **Click a ✅ to see the code or the write-up.**
 
@@ -21,6 +21,7 @@ A small API that is vulnerable on purpose. For each flaw, I show the attack, fix
 | 8 | Security misconfiguration (exposed Spring Boot Actuator) | [✅](https://github.com/educrr06/break-fix-api/commit/8372817) | [✅](https://github.com/educrr06/break-fix-api/commit/9fa6a3c) | [✅](src/test/java/com/educrr06/breakfixapi/ActuatorSecurityTest.java) | [✅](writeups/08-actuator-misconfiguration.md) |
 | 9 | Improper inventory management (forgotten old API version) | [✅](https://github.com/educrr06/break-fix-api/commit/8b23695) | [✅](https://github.com/educrr06/break-fix-api/commit/8c47326) | [✅](src/test/java/com/educrr06/breakfixapi/InventoryTest.java) | [✅](writeups/09-improper-inventory-management.md) |
 | 10 | Unrestricted access to a sensitive business flow (referral abuse with fake accounts) | [✅](https://github.com/educrr06/break-fix-api/commit/373b91e) | [✅](https://github.com/educrr06/break-fix-api/commit/9f02205) | [✅](src/test/java/com/educrr06/breakfixapi/AuthControllerTest.java) | [✅](writeups/10-business-flow-abuse.md) |
+| 11 | Unsafe consumption of APIs (trusting an external service) | [✅](https://github.com/educrr06/break-fix-api/commit/22e45ac) | [✅](https://github.com/educrr06/break-fix-api/commit/f88a151) | [✅](src/test/java/com/educrr06/breakfixapi/ImportNotesTest.java) | [✅](writeups/11-unsafe-api-consumption.md) |
 
 ## Run it
 
@@ -61,6 +62,7 @@ git switch vuln/02-sql-injection
 | `vuln/08-actuator-misconfiguration` | Security misconfiguration (exposed Actuator) |
 | `vuln/09-improper-inventory-management` | Improper inventory management (forgotten old API version) |
 | `vuln/10-business-flow-abuse` | Unrestricted access to a sensitive business flow (referral abuse) |
+| `vuln/11-unsafe-api-consumption` | Unsafe consumption of APIs (trusting an external service) |
 
 The attack request is in each [write-up](writeups).
 

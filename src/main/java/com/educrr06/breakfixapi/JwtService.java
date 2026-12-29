@@ -28,4 +28,8 @@ public class JwtService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
     }    
+
+    public  String getUserNameFromAuthorization(String authorization) {
+        return readToken(authorization.substring(7));
+    }
 }

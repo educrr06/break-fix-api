@@ -14,19 +14,23 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/admin")
 public class AdminController {
     private final AdminService adminService;
+    private final JwtService jwtService;
 
-    public AdminController(AdminService adminService) {
+    public AdminController(AdminService adminService, JwtService jwtService) {
         this.adminService = adminService;
-    }
+        this.jwtService = jwtService;
+    } 
 
     @GetMapping("/notes")
     public Iterable<Note> getNotes(@RequestHeader("Authorization")String authorization){
-        return adminService.getNotes(authorization);
+        String userName = jwtService.getUserNameFromAuthorization(authorization);
+        return adminService.getNotes(userName);
     }
 
     @DeleteMapping("/users/{id}")@ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteUser(@PathVariable Long id, @RequestHeader("Authorization")String authorization){
-        adminService.deleteUser(id,authorization);
+        String userName = jwtService.getUserNameFromAuthorization(authorization);
+        adminService.deleteUser(id,userName);
         
     }
 }

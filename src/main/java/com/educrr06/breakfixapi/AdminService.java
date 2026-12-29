@@ -8,34 +8,32 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class AdminService {
     private final UserRepository userRepository;
-    private final JwtService jwtService;
-    private final NoteRepository noteRepository;
+    private final NoteService noteService;
+    
 
-    public AdminService(UserRepository userRepository, JwtService jwtService, NoteRepository noteRepository) {
+    public AdminService(UserRepository userRepository, NoteService noteService) {
         this.userRepository = userRepository;
-        this.jwtService = jwtService;
-        this.noteRepository = noteRepository;
+        this.noteService = noteService;
     }
     
-    private void requireAdmin(String authorization){
-        String userName = jwtService.readToken(authorization.substring(7));
+    private void requireAdmin(String userName){
         User user = userRepository.findByName(userName).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         if(!user.isAdmin()){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
     }
 
-    public Iterable<Note> getNotes(String authorization){
-        requireAdmin(authorization);
-        return noteRepository.findAll();
+    public Iterable<Note> getNotes(String userName){
+        requireAdmin(userName);
+        return noteService.getAllNotes();
     }
 
     @Transactional
-    public void deleteUser(Long id, String authorization){
-        requireAdmin(authorization);
+    public void deleteUser(Long id, String userName){
+        requireAdmin(userName);
         User userDelete = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         userRepository.delete(userDelete);
-        noteRepository.deleteByOwner(userDelete.getName());
+        noteService.deleteNotesByOwner(userDelete.getName());
     }
 
     

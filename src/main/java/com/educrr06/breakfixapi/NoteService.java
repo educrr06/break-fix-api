@@ -81,4 +81,9 @@ public class NoteService {
     public Iterable<Note> getAllNotes(){
         return noteRepository.findAll();
     }
+
+    @Transactional
+    public void deleteNotesByOwner(String userName){
+        noteRepository.deleteByOwner(userName);
+    }
 }

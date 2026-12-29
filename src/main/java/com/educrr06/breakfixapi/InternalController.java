@@ -11,16 +11,16 @@ import jakarta.servlet.http.HttpServletRequest;
 @RestController
 @RequestMapping("/api/internal")
 public class InternalController {
-    private final NoteRepository noteRepository;
+    private final NoteService noteService;
 
-    public InternalController(NoteRepository noteRepository) {
-        this.noteRepository = noteRepository;
+    public InternalController(NoteService noteService) {
+        this.noteService = noteService;
     }
 
     @GetMapping("/notes")
     public Iterable<Note> getInternalNotes(HttpServletRequest request){
         if(request.getRemoteAddr().equals(request.getLocalAddr())){
-            return noteRepository.findAll();
+            return noteService.getAllNotes();
         }
         throw new ResponseStatusException(HttpStatus.NOT_FOUND);
     }

@@ -36,11 +36,13 @@ public class NoteService {
         this.restClient = RestClient.builder().requestFactory(factory).build();
     }
     
+        @Transactional(readOnly = true)
     public Note getNote(Long id, String userName){
         return noteRepository.findByIdAndOwner(id,userName)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
-
+    
+    @Transactional(readOnly = true)
     public List<Note> getNotes(String userName, String query){
         String sql = "SELECT * FROM note WHERE owner = :owner AND text LIKE :q";
         return entityManager.createNativeQuery(sql, Note.class)
@@ -73,5 +75,10 @@ public class NoteService {
             }
             noteRepository.save(new Note(note.text(), userName));
         }   
+    }
+
+    @Transactional(readOnly = true)
+    public Iterable<Note> getAllNotes(){
+        return noteRepository.findAll();
     }
 }

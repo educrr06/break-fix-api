@@ -1,10 +1,12 @@
 package com.educrr06.breakfixapi;
 
 import java.net.URI;
+import java.time.Duration;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,15 +30,20 @@ public class NoteController {
     private final JwtService jwtService;
     private final List<String> allowedList;
     private final String oldNotesUrl;
+    private final RestClient restClient;
     
 
     public NoteController(NoteRepository noteRepository, EntityManager entityManager
-                            , JwtService jwtservice, @Value("${preview.allowed-hosts}") List<String> allowedList, @Value("${oldnotes.url}") String oldNotesUrl) {
+                            , JwtService jwtservice, @Value("${preview.allowed-hosts}") List<String> allowedList,
+                             @Value("${oldnotes.url}") String oldNotesUrl) {
         this.noteRepository = noteRepository;
         this.entityManager = entityManager;
         this.jwtService = jwtservice;
         this.allowedList = allowedList;
         this.oldNotesUrl = oldNotesUrl;
+        JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory();
+        factory.setReadTimeout(Duration.ofSeconds(5));
+        this.restClient = RestClient.builder().requestFactory(factory).build();
     }
 
     @GetMapping("/{id}")
@@ -62,7 +69,7 @@ public class NoteController {
         if(!allowedList.contains(URI.create(url).getHost())){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
-        return RestClient.create().get().uri(url).retrieve().body(String.class);
+        return restClient.get().uri(url).retrieve().body(String.class);
     }
 
     @Transactional
@@ -72,15 +79,15 @@ public class NoteController {
         String userName = jwtService.readToken(authorization.substring(7));
         ImportedNote[] notes;
         try {
-            notes = RestClient.create().get().uri(oldNotesUrl).retrieve().body(ImportedNote[].class);
+            notes = restClient.get().uri(oldNotesUrl).retrieve().body(ImportedNote[].class);
         } catch (RestClientException e) {
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Failed to fetch notes from oldnotes service");
         }
-        if(notes == null || notes.length == 0){
+        if(notes == null){
             throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No notes found from oldnotes service");
         }
         for(ImportedNote note : notes){
-            if(note.text() == null || note.text().isBlank() || note.text().length() > 255){
+            if(note == null || note.text() == null || note.text().isBlank() || note.text().length() > 255){
                 throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Invalid note from oldnotes service");
             }
             noteRepository.save(new Note(note.text(), userName));

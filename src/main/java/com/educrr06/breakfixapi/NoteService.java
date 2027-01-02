@@ -39,7 +39,7 @@ public class NoteService {
     @Transactional(readOnly = true)
     public NoteResponse getNote(Long id, String userName){
         Note note = noteRepository.findByIdAndOwnerName(id,userName)
-            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+            .orElseThrow(() -> new ResourceNotFoundException("Note not found"));
         return NoteResponse.from(note);
     }
     

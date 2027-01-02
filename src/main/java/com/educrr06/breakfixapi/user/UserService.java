@@ -1,11 +1,13 @@
 package com.educrr06.breakfixapi.user;
 
 import com.educrr06.breakfixapi.auth.RegisterRequest;
-import org.springframework.http.HttpStatus;
+import com.educrr06.breakfixapi.exceptions.InvalidInvitationException;
+import com.educrr06.breakfixapi.exceptions.ResourceNotFoundException;
+import com.educrr06.breakfixapi.exceptions.UserAlreadyExistsException;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class UserService {
@@ -25,13 +27,13 @@ public class UserService {
     public void registerUser(RegisterRequest registerRequest) {
         User friendCodeUser = null;
         if(userRepository.findByName(registerRequest.name()).isPresent()){
-            throw new ResponseStatusException(HttpStatus.CONFLICT);
+            throw new UserAlreadyExistsException("User already exists");
         }
         if(registerRequest.inviterCode() != null){
             friendCodeUser = userRepository.findByFriendCode(registerRequest.inviterCode())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid inviter code"));
+                .orElseThrow(() -> new InvalidInvitationException("Invalid inviter code"));
             if(!friendCodeUser.canInvite()){
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Inviter has reached the maximum number of invites");
+                throw new InvalidInvitationException("Inviter has reached the maximum number of invites");
             }
         }
         String passwordHash = encodePassword(registerRequest.password());
@@ -52,7 +54,7 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public User getUserByName(String userName){
-        return userRepository.findByName(userName).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        return userRepository.findByName(userName).orElseThrow(() -> new ResourceNotFoundException("User not found"));
     }
     
 }

@@ -1,6 +1,7 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.auth;
 
 
+import com.educrr06.breakfixapi.user.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

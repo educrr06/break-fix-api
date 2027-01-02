@@ -1,4 +1,4 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.auth;
 
 import java.time.LocalDateTime;
 

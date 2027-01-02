@@ -1,5 +1,7 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.auth;
 
+import com.educrr06.breakfixapi.user.UserRepository;
+import com.educrr06.breakfixapi.user.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;

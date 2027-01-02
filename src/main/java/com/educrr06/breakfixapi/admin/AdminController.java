@@ -1,5 +1,7 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.admin;
 
+import com.educrr06.breakfixapi.note.NoteResponse;
+import com.educrr06.breakfixapi.auth.JwtService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

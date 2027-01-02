@@ -1,4 +1,4 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException {
     public ResourceNotFoundException(String message) {

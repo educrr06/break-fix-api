@@ -1,5 +1,9 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.admin;
 
+import com.educrr06.breakfixapi.user.UserRepository;
+import com.educrr06.breakfixapi.user.User;
+import com.educrr06.breakfixapi.note.NoteService;
+import com.educrr06.breakfixapi.note.NoteResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

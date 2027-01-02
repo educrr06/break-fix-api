@@ -1,4 +1,4 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

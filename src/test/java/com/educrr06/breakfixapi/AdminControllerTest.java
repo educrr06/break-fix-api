@@ -1,5 +1,10 @@
 package com.educrr06.breakfixapi;
 
+import com.educrr06.breakfixapi.user.UserRepository;
+import com.educrr06.breakfixapi.user.User;
+import com.educrr06.breakfixapi.note.NoteRepository;
+import com.educrr06.breakfixapi.note.Note;
+import com.educrr06.breakfixapi.auth.JwtService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,5 +1,6 @@
 package com.educrr06.breakfixapi;
 
+import com.educrr06.breakfixapi.auth.JwtService;
 import java.net.InetSocketAddress;
 
 import org.junit.jupiter.api.AfterAll;

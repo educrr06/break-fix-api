@@ -1,7 +1,8 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.note;
 
 
 
+import com.educrr06.breakfixapi.user.User;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;

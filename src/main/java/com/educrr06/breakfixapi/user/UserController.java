@@ -1,5 +1,6 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.user;
 
+import com.educrr06.breakfixapi.auth.JwtService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;

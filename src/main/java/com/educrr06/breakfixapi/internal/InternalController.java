@@ -1,5 +1,7 @@
-package com.educrr06.breakfixapi;
+package com.educrr06.breakfixapi.internal;
 
+import com.educrr06.breakfixapi.note.NoteService;
+import com.educrr06.breakfixapi.note.NoteResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -22,4 +22,11 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleInvalidInvitation(InvalidInvitationException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
+
+    @ExceptionHandler(UserNotAdminException.class)
+    public ProblemDetail handleUserNotAdmin(UserNotAdminException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, "Resource not found");
+    }
+
+
 }

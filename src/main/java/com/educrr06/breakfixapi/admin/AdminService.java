@@ -3,11 +3,11 @@ package com.educrr06.breakfixapi.admin;
 import com.educrr06.breakfixapi.user.UserRepository;
 import com.educrr06.breakfixapi.user.User;
 import com.educrr06.breakfixapi.note.NoteService;
+import com.educrr06.breakfixapi.exceptions.ResourceNotFoundException;
+import com.educrr06.breakfixapi.exceptions.UserNotAdminException;
 import com.educrr06.breakfixapi.note.NoteResponse;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class AdminService {
@@ -21,9 +21,9 @@ public class AdminService {
     }
     
     private void requireAdmin(String userName){
-        User user = userRepository.findByName(userName).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        User user = userRepository.findByName(userName).orElseThrow(() -> new ResourceNotFoundException("User not found"));
         if(!user.isAdmin()){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            throw new UserNotAdminException("User is not an admin");   
         }
     }
 
@@ -35,7 +35,7 @@ public class AdminService {
     @Transactional
     public void deleteUser(Long id, String userName){
         requireAdmin(userName);
-        User userDelete = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        User userDelete = userRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found"));
         noteService.deleteNotesByOwner(userDelete);
         userRepository.delete(userDelete);
     }
